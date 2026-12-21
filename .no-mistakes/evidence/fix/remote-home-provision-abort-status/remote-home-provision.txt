@@ -1,0 +1,4 @@
+Scenario: isolated foreground remote-home provisioning with a synthetic zero-project manifest
+BASELINE bash=3.2 missing_rc=0 premature_zero_rc=0 explicit_rc=17 rejected=false-success
+PASS bash=3.2 missing_rc=1 premature_zero_rc=1 explicit_rc=17 success_rc=0 rollback=clean publication=complete projects=0
+PASS bash=5.3 missing_rc=1 premature_zero_rc=1 explicit_rc=17 success_rc=0 rollback=clean publication=complete projects=0
