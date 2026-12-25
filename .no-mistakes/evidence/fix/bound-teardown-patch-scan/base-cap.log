@@ -1,0 +1,3 @@
+TEARDOWN=/private/tmp/claude-501/nmtest/base/bin/fm-teardown.sh
+== base-cap-501-commits: PR commits=501 teardown_exit=0
+exit=0

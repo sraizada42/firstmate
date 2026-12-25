@@ -1,0 +1,8 @@
+TEARDOWN={run-worktree}/bin/fm-teardown.sh
+== cap-500-commits: PR commits=500 teardown_exit=0
+== cap-501-commits: PR commits=501 teardown_exit=1
+   stderr: REFUSED: worktree /private/tmp/claude-501/fm-teardown-tests.OB9NJa/cap-501-commits/wt has work not on any remote and not landed.
+   stderr: unpushed commits:
+   stderr: 468b929 add feature
+   stderr: Push the branch, land its PR, or get the captain's explicit OK to discard, then --force.
+exit=0

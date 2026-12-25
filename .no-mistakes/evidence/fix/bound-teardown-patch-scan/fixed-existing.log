@@ -1,0 +1,8 @@
+TEARDOWN={run-worktree}/bin/fm-teardown.sh
+ok - squash-merged PR accepts replayed patches without scanning merged-in history
+ok - merge-landed PR accepts replayed patches after the target edits the same file
+ok - merged PR patch matching preserves indentation, allows exact replays, and refuses unsupported Git
+ok - merged PR does not allow teardown after a later local commit
+ok - squash-merged task whose local branch followed the pipeline rebase is torn down
+ok - squash-merged PR accepts a local HEAD that is an ancestor of the final PR head
+exit=0
