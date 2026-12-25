@@ -1,0 +1,112 @@
+=== S1/S3/S4: open PR 8 measured, then check-runs 403, 404, then recovery
+$ poll  [fake GitHub fault: none]
+  poll rc=0 stdout: contribution-wake: check: contributions delivery ee89cced8f63efe97f93a052f98e52a4acd99e50badd2edee5d2d192cc414177
+  record: {"error":null,"state":"open","checks_unmeasured":null,"absent_checks":[],"pending":1}
+  pending stdout: [{"author":"maintainer","url":"https://github.com/o/r/pull/8"}]
+  pending stderr: 
+  bearings: {"checked":1,"checks_unmeasured":0,"missing_verdicts":0,"complete":true,"proven_clear":true,"counts":{"captain":0,"fleet":1,"maintainer":0,"nobody":0}}
+  fleet home summary: {"checked":1,"checks_unmeasured":0,"missing_verdicts":0,"complete":true,"proven_clear":true}
+$ poll  [fake GitHub fault: checks-403]
+  poll rc=0 stdout: 
+  record: {"error":null,"state":"open","checks_unmeasured":"HTTP 403","absent_checks":["test"],"pending":1}
+  pending stdout: [{"author":"maintainer","url":"https://github.com/o/r/pull/8"}]
+  pending stderr: https://github.com/o/r/pull/8 checks unmeasured: HTTP 403
+  bearings: {"checked":0,"checks_unmeasured":1,"missing_verdicts":0,"complete":false,"proven_clear":false,"counts":{"captain":0,"fleet":1,"maintainer":0,"nobody":0}}
+  fleet home summary: {"checked":0,"checks_unmeasured":1,"missing_verdicts":0,"complete":false,"proven_clear":false}
+$ poll  [fake GitHub fault: checks-404]
+  poll rc=0 stdout: 
+  record: {"error":null,"state":"open","checks_unmeasured":"HTTP 404","absent_checks":["test"],"pending":1}
+  pending stdout: [{"author":"maintainer","url":"https://github.com/o/r/pull/8"}]
+  pending stderr: https://github.com/o/r/pull/8 checks unmeasured: HTTP 404
+  bearings: {"checked":0,"checks_unmeasured":1,"missing_verdicts":0,"complete":false,"proven_clear":false,"counts":{"captain":0,"fleet":1,"maintainer":0,"nobody":0}}
+  fleet home summary: {"checked":0,"checks_unmeasured":1,"missing_verdicts":0,"complete":false,"proven_clear":false}
+$ poll  [fake GitHub fault: none]
+  poll rc=0 stdout: 
+  record: {"error":null,"state":"open","checks_unmeasured":null,"absent_checks":[],"pending":1}
+  pending stdout: [{"author":"maintainer","url":"https://github.com/o/r/pull/8"}]
+  pending stderr: 
+  bearings: {"checked":1,"checks_unmeasured":0,"missing_verdicts":0,"complete":true,"proven_clear":true,"counts":{"captain":0,"fleet":1,"maintainer":0,"nobody":0}}
+  fleet home summary: {"checked":1,"checks_unmeasured":0,"missing_verdicts":0,"complete":true,"proven_clear":true}
+=== S5: adversarial faults that must stay failures
+$ poll  [fake GitHub fault: checks-limit]
+  poll rc=0 stdout: contributions: observation unavailable for https://github.com/o/r/pull/8 - checks read exited 1 with 20s of budget left: gh: API rate limit exceeded (HTTP 403)
+  record: {"error":"forge observation unavailable: checks read exited 1 with 20s of budget left: gh: API rate limit exceeded (HTTP 403)","state":"open","checks_unmeasured":null,"absent_checks":[],"pending":1}
+  pending stdout: [{"author":"maintainer","url":"https://github.com/o/r/pull/8"}]
+  pending stderr: 
+  bearings: {"checked":0,"checks_unmeasured":0,"missing_verdicts":0,"complete":false,"proven_clear":false,"counts":{"captain":0,"fleet":1,"maintainer":0,"nobody":0}}
+  fleet home summary: {"checked":0,"checks_unmeasured":0,"missing_verdicts":0,"complete":false,"proven_clear":false}
+$ poll  [fake GitHub fault: reviews-403]
+  poll rc=0 stdout: 
+  record: {"error":"forge observation unavailable: reviews read exited 1 with 19s of budget left: gh: Resource not accessible by personal access token (HTTP 403)","state":"open","checks_unmeasured":null,"absent_checks":[],"pending":1}
+  pending stdout: [{"author":"maintainer","url":"https://github.com/o/r/pull/8"}]
+  pending stderr: 
+  bearings: {"checked":0,"checks_unmeasured":0,"missing_verdicts":0,"complete":false,"proven_clear":false,"counts":{"captain":0,"fleet":1,"maintainer":0,"nobody":0}}
+  fleet home summary: {"checked":0,"checks_unmeasured":0,"missing_verdicts":0,"complete":false,"proven_clear":false}
+$ poll  [fake GitHub fault: both-403]
+  poll rc=0 stdout: 
+  record: {"error":"forge observation unavailable: reviews read exited 1 with 19s of budget left: gh: Resource not accessible by personal access token (HTTP 403)","state":"open","checks_unmeasured":null,"absent_checks":[],"pending":1}
+  pending stdout: [{"author":"maintainer","url":"https://github.com/o/r/pull/8"}]
+  pending stderr: 
+  bearings: {"checked":0,"checks_unmeasured":0,"missing_verdicts":0,"complete":false,"proven_clear":false,"counts":{"captain":0,"fleet":1,"maintainer":0,"nobody":0}}
+  fleet home summary: {"checked":0,"checks_unmeasured":0,"missing_verdicts":0,"complete":false,"proven_clear":false}
+=== S6: check-runs timeout (rc 124) leaves record untouched
+  poll stdout: ''
+  record unchanged: yes
+=== S7: merged PR polled during the check-runs gap vs control without gap
+$ poll  [fake GitHub fault: none]
+  poll rc=0 stdout: contribution-wake: check: contributions delivery ee89cced8f63efe97f93a052f98e52a4acd99e50badd2edee5d2d192cc414177
+  record: {"error":null,"state":"open","checks_unmeasured":null,"absent_checks":[],"pending":1}
+  pending stdout: [{"author":"maintainer","url":"https://github.com/o/r/pull/8"}]
+  pending stderr: 
+  bearings: {"checked":1,"checks_unmeasured":0,"missing_verdicts":0,"complete":true,"proven_clear":true,"counts":{"captain":0,"fleet":1,"maintainer":0,"nobody":0}}
+  fleet home summary: {"checked":1,"checks_unmeasured":0,"missing_verdicts":0,"complete":true,"proven_clear":true}
+$ poll  [fake GitHub fault: checks-403]
+  poll rc=0 stdout: 
+  record: {"error":null,"state":"merged","checks_unmeasured":null,"absent_checks":[],"pending":1}
+  pending stdout: [{"author":"maintainer","url":"https://github.com/o/r/pull/8"}]
+  pending stderr: 
+  bearings: {"checked":1,"checks_unmeasured":0,"missing_verdicts":0,"complete":true,"proven_clear":true,"counts":{"captain":0,"fleet":0,"maintainer":0,"nobody":1}}
+  fleet home summary: {"checked":1,"checks_unmeasured":0,"missing_verdicts":0,"complete":true,"proven_clear":true}
+$ poll  [fake GitHub fault: none]
+  poll rc=0 stdout: contribution-wake: check: contributions delivery ee89cced8f63efe97f93a052f98e52a4acd99e50badd2edee5d2d192cc414177
+  record: {"error":null,"state":"open","checks_unmeasured":null,"absent_checks":[],"pending":1}
+  pending stdout: [{"author":"maintainer","url":"https://github.com/o/r/pull/8"}]
+  pending stderr: 
+  bearings: {"checked":1,"checks_unmeasured":0,"missing_verdicts":0,"complete":true,"proven_clear":true,"counts":{"captain":0,"fleet":1,"maintainer":0,"nobody":0}}
+  fleet home summary: {"checked":1,"checks_unmeasured":0,"missing_verdicts":0,"complete":true,"proven_clear":true}
+$ poll  [fake GitHub fault: none]
+  poll rc=0 stdout: 
+  record: {"error":null,"state":"merged","checks_unmeasured":null,"absent_checks":[],"pending":1}
+  pending stdout: [{"author":"maintainer","url":"https://github.com/o/r/pull/8"}]
+  pending stderr: 
+  bearings: {"checked":1,"checks_unmeasured":0,"missing_verdicts":0,"complete":true,"proven_clear":true,"counts":{"captain":0,"fleet":0,"maintainer":0,"nobody":1}}
+  fleet home summary: {"checked":1,"checks_unmeasured":0,"missing_verdicts":0,"complete":true,"proven_clear":true}
+=== S7: closed PR polled during the check-runs gap vs control without gap
+$ poll  [fake GitHub fault: none]
+  poll rc=0 stdout: contribution-wake: check: contributions delivery ee89cced8f63efe97f93a052f98e52a4acd99e50badd2edee5d2d192cc414177
+  record: {"error":null,"state":"open","checks_unmeasured":null,"absent_checks":[],"pending":1}
+  pending stdout: [{"author":"maintainer","url":"https://github.com/o/r/pull/8"}]
+  pending stderr: 
+  bearings: {"checked":1,"checks_unmeasured":0,"missing_verdicts":0,"complete":true,"proven_clear":true,"counts":{"captain":0,"fleet":1,"maintainer":0,"nobody":0}}
+  fleet home summary: {"checked":1,"checks_unmeasured":0,"missing_verdicts":0,"complete":true,"proven_clear":true}
+$ poll  [fake GitHub fault: checks-403]
+  poll rc=0 stdout: 
+  record: {"error":null,"state":"closed","checks_unmeasured":null,"absent_checks":[],"pending":1}
+  pending stdout: [{"author":"maintainer","url":"https://github.com/o/r/pull/8"}]
+  pending stderr: 
+  bearings: {"checked":1,"checks_unmeasured":0,"missing_verdicts":0,"complete":true,"proven_clear":true,"counts":{"captain":0,"fleet":0,"maintainer":0,"nobody":1}}
+  fleet home summary: {"checked":1,"checks_unmeasured":0,"missing_verdicts":0,"complete":true,"proven_clear":true}
+$ poll  [fake GitHub fault: none]
+  poll rc=0 stdout: contribution-wake: check: contributions delivery ee89cced8f63efe97f93a052f98e52a4acd99e50badd2edee5d2d192cc414177
+  record: {"error":null,"state":"open","checks_unmeasured":null,"absent_checks":[],"pending":1}
+  pending stdout: [{"author":"maintainer","url":"https://github.com/o/r/pull/8"}]
+  pending stderr: 
+  bearings: {"checked":1,"checks_unmeasured":0,"missing_verdicts":0,"complete":true,"proven_clear":true,"counts":{"captain":0,"fleet":1,"maintainer":0,"nobody":0}}
+  fleet home summary: {"checked":1,"checks_unmeasured":0,"missing_verdicts":0,"complete":true,"proven_clear":true}
+$ poll  [fake GitHub fault: none]
+  poll rc=0 stdout: 
+  record: {"error":null,"state":"closed","checks_unmeasured":null,"absent_checks":[],"pending":1}
+  pending stdout: [{"author":"maintainer","url":"https://github.com/o/r/pull/8"}]
+  pending stderr: 
+  bearings: {"checked":1,"checks_unmeasured":0,"missing_verdicts":0,"complete":true,"proven_clear":true,"counts":{"captain":0,"fleet":0,"maintainer":0,"nobody":1}}
+  fleet home summary: {"checked":1,"checks_unmeasured":0,"missing_verdicts":0,"complete":true,"proven_clear":true}

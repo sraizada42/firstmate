@@ -1,0 +1,64 @@
+## S1: healthy poll (all reads succeed), maintainer comment present
+$ poll
+contribution-wake: check: contributions delivery ee89cced8f63efe97f93a052f98e52a4acd99e50badd2edee5d2d192cc414177
+
+record: {"error":null,"checks_unmeasured":null,"state":"open","absent_checks":[],"pending":1}
+bearings: {"checked":1,"checks_unmeasured":0,"missing_verdicts":0,"complete":true,"proven_clear":true,"known":1,"counts":{"captain":0,"fleet":1,"maintainer":0,"nobody":0}}
+
+## S2/S3: fault=checks-403 (only check-runs endpoint denied), after a prior successful poll with lane 'test'
+$ poll
+ (rc=0)
+record: {"error":null,"checks_unmeasured":"HTTP 403","state":"open","absent_checks":["test"],"pending":1}
+$ pending
+stdout: [{"author":"maintainer","url":"https://github.com/o/r/pull/8","task":"delivery"}]
+stderr: https://github.com/o/r/pull/8 checks unmeasured: HTTP 403
+bearings: {"checked":0,"checks_unmeasured":1,"missing_verdicts":0,"complete":false,"proven_clear":false,"known":1,"counts":{"captain":0,"fleet":1,"maintainer":0,"nobody":0}}
+actor reason: []
+
+## S2/S3: fault=checks-404 (only check-runs endpoint denied), after a prior successful poll with lane 'test'
+$ poll
+ (rc=0)
+record: {"error":null,"checks_unmeasured":"HTTP 404","state":"open","absent_checks":["test"],"pending":1}
+$ pending
+stdout: [{"author":"maintainer","url":"https://github.com/o/r/pull/8","task":"delivery"}]
+stderr: https://github.com/o/r/pull/8 checks unmeasured: HTTP 404
+bearings: {"checked":0,"checks_unmeasured":1,"missing_verdicts":0,"complete":false,"proven_clear":false,"known":1,"counts":{"captain":0,"fleet":1,"maintainer":0,"nobody":0}}
+actor reason: []
+
+## S4: permission recovers
+record: {"error":null,"checks_unmeasured":null,"state":"open","absent_checks":[],"pending":1}
+bearings: {"checked":1,"checks_unmeasured":0,"missing_verdicts":0,"complete":true,"proven_clear":true,"known":1,"counts":{"captain":0,"fleet":1,"maintainer":0,"nobody":0}}
+
+## S5: adversarial fault=checks-limit must stay a failed observation
+poll rc=0
+record: {"error":"forge observation unavailable: checks read exited 1 with 19s of budget left: gh: API rate limit exceeded (HTTP 403)","checks_unmeasured":null,"state":"open","absent_checks":[],"pending":1}
+bearings: {"checked":0,"checks_unmeasured":0,"missing_verdicts":0,"complete":false,"proven_clear":false,"known":1,"counts":{"captain":0,"fleet":1,"maintainer":0,"nobody":0}}
+
+## S5: adversarial fault=reviews-403 must stay a failed observation
+poll rc=0
+record: {"error":"forge observation unavailable: reviews read exited 1 with 20s of budget left: gh: Resource not accessible by personal access token (HTTP 403)","checks_unmeasured":null,"state":"open","absent_checks":[],"pending":1}
+bearings: {"checked":0,"checks_unmeasured":0,"missing_verdicts":0,"complete":false,"proven_clear":false,"known":1,"counts":{"captain":0,"fleet":1,"maintainer":0,"nobody":0}}
+
+## S5: adversarial fault=both-403 must stay a failed observation
+poll rc=0
+record: {"error":"forge observation unavailable: reviews read exited 1 with 19s of budget left: gh: Resource not accessible by personal access token (HTTP 403)","checks_unmeasured":null,"state":"open","absent_checks":[],"pending":1}
+bearings: {"checked":0,"checks_unmeasured":0,"missing_verdicts":0,"complete":false,"proven_clear":false,"known":1,"counts":{"captain":0,"fleet":1,"maintainer":0,"nobody":0}}
+
+## S5: adversarial fault=down must stay a failed observation
+poll rc=0
+record: {"error":"forge observation unavailable: core read exited 1 with 19s of budget left: gh: Bad Gateway (HTTP 502)","checks_unmeasured":null,"state":"open","absent_checks":[],"pending":1}
+bearings: {"checked":0,"checks_unmeasured":0,"missing_verdicts":0,"complete":false,"proven_clear":false,"known":1,"counts":{"captain":0,"fleet":1,"maintainer":0,"nobody":0}}
+
+## S6: check-runs timeout (rc 124) must not rewrite record
+poll rc=0 output=[]
+record unchanged
+
+## S7: merged PR polled under checks-403
+record: {"error":null,"checks_unmeasured":null,"state":"merged","absent_checks":["test"],"pending":0}
+pending stderr: []
+bearings: {"checked":1,"checks_unmeasured":0,"missing_verdicts":1,"complete":true,"proven_clear":true,"known":1,"counts":{"captain":0,"fleet":0,"maintainer":0,"nobody":1}}
+
+## S7: closed PR polled under checks-403
+record: {"error":null,"checks_unmeasured":null,"state":"closed","absent_checks":["test"],"pending":0}
+pending stderr: []
+bearings: {"checked":1,"checks_unmeasured":0,"missing_verdicts":1,"complete":true,"proven_clear":true,"known":1,"counts":{"captain":0,"fleet":0,"maintainer":0,"nobody":1}}

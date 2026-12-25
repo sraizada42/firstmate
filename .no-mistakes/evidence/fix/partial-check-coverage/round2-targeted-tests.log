@@ -1,0 +1,4 @@
+ok - only check-run permission failures preserve feedback with visibly incomplete coverage
+ok - an HTTP 404 is reported without retrying
+ok - real gh error shapes drive the intended retry decision and keep their error
+ok - budget exhausted mid-observation (hang) keeps the prior record and stays silent

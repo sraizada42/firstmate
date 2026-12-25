@@ -1,0 +1,23 @@
+## fm-contributions.sh snapshot (home coverage view) under checks-403, open PR
+fm-contributions: snapshot needs canonical input
+## bearings rendered (non-JSON) contribution lines
+home: fm-contributions.JnI1ES/snap
+generated: "2026-09-16T08:00:00Z"
+prs: "not_requested (run: /bearings include PRs)"
+contributions: 
+  scope: owned contributions per home
+  known: 1
+  checked: 0
+  counts: 
+--
+  delivery,ship,unknown,sample,Contribution delivery,no backend target recorded
+secondmates: []
+secondmate_reconcile: []
+decisions_open: []
+--
+  delivery,Contribution delivery,"-","-",(main),null
+reports: []
+recorded_prs: []
+omitted[7]{surface,reveal}:
+## merged fault=[] bearings: {"missing_verdicts":0,"complete":true,"checks_unmeasured":0}
+## merged fault=[checks-403] bearings: {"missing_verdicts":1,"complete":true,"checks_unmeasured":0}
