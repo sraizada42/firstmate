@@ -1,0 +1,22 @@
+FAILURES=0
+== 1. baseline poll (check-runs readable)
+poll rc=0
+{"checked":1,"checks_unmeasured":0,"complete":true,"proven_clear":true}
+== 2. check-runs denied with HTTP 403
+poll rc=0
+{"error":null,"checks_unmeasured":"HTTP 403","pending":1,"absent_checks":[],"unobserved_checks":["test"]}
+-- pending stdout:
+[{"author":"maintainer","url":"https://github.com/o/r/pull/8"}]
+-- pending stderr:
+https://github.com/o/r/pull/8 checks unmeasured: HTTP 403
+-- bearings:
+{"checked":0,"checks_unmeasured":1,"missing_verdicts":0,"complete":false,"proven_clear":false}
+== 3. adversarial: rate-limit 403 on check-runs must NOT become a permission gap
+poll rc=0
+{"checks_unmeasured":"HTTP 403","error":"forge observation unavailable: checks read exited 1 with 19s of budget left: gh: API rate limit exceeded (HTTP 403)"}
+== 4. adversarial: reviews 403 must NOT be downgraded
+poll rc=0
+{"checks_unmeasured":"HTTP 403","error":"forge observation unavailable: reviews read exited 1 with 20s of budget left: gh: Resource not accessible by personal access token (HTTP 403)"}
+== 5. recovery (fault cleared)
+poll rc=0
+{"checked":1,"checks_unmeasured":0,"missing_verdicts":0,"complete":true}

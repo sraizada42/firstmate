@@ -1,0 +1,15 @@
+ok - only check-run permission failures preserve feedback with visibly incomplete coverage
+ok - an HTTP 404 is reported without retrying
+ok - two transient failures wake once and name the failed read in the record
+ok - an absent check lane remains missing across repeated observations
+ok - newest check with no verdict is distinct from passing and pending
+ok - only required-captain contributions are rows; other actors are counted
+ok - parent consumes measured child coverage and refuses expired child silence
+ok - unchecked ownership is disclosed and cannot prove silence
+ok - mixed freshness retains measured captain work and discloses the gap
+ok - without the any-bot flag admission and event tokens are unchanged
+ok - the any-bot flag admits only unanswered type Bot inline comments, once each, as review-bot triage
+ok - turning the any-bot flag on does not raise an acknowledged bot comment again
+ok - removing the any-bot flag does not raise an acknowledged bot comment again
+ok - real gh error shapes drive the intended retry decision and keep their error
+FAILURES=0
